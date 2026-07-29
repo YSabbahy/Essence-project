@@ -1179,8 +1179,61 @@ button {
   }
 
   .product-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .product-card {
+    padding: 12px;
+  }
+
+  .image-wrapper {
+    margin-bottom: 12px;
+  }
+
+  .product-card h3 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .price-row {
+    gap: 6px;
+  }
+
+  .price-old {
+    font-size: 10px;
+  }
+
+  .price-current {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .shop-btn {
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    gap: 5px;
+  }
+
+  .icon-btn {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .card-actions {
+    top: 10px;
+    right: 10px;
+    gap: 7px;
+  }
+
+  .discount-badge {
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+    padding: 4px 7px;
   }
 
   .discount-badge {
