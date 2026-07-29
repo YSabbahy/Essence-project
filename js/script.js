@@ -225,10 +225,10 @@ let favorites = loadIds(FAVORITES_KEY);
 let signature = loadIds(SIGNATURE_KEY);
 
 function getProductId(card) {
-  const img = card.querySelector('img');
-  if (img && img.getAttribute('src')) return img.getAttribute('src');
   const h3 = card.querySelector('h3');
-  return h3 ? h3.textContent.trim() : null;
+  if (h3 && h3.textContent.trim()) return h3.textContent.trim();
+  const img = card.querySelector('img');
+  return img && img.getAttribute('src') ? img.getAttribute('src') : null;
 }
 
 function allProductCards() {
