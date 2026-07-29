@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn the story behind Essence — an independent perfume house blending every scent by hand since 2014." />
+    <meta property="og:title" content="About Us - Essence" />
+    <meta property="og:description" content="Learn the story behind Essence — an independent perfume house blending every scent by hand since 2014." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>About Us - Essence</title>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="mobile-topbar-logo">Essence</span>
+      <button
+        id="theme-toggle-mobile"
+        class="theme-toggle-btn theme-toggle-mobile"
+        aria-label="Toggle light mode"
+        title="Toggle light / dark mode"
+      >
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <div id="nav-overlay"></div>
+
+    <div id="navbar">
+      <button id="nav-close-btn" class="nav-close-btn" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="heading">
+        <a href="index.html"><h2>Essence</h2></a>
+        <div class="theme-toggle-wrap">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <span class="theme-label" id="theme-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <div id="navbar-buttons">
+        <nav class="nav-group gender-toggle" aria-label="Shop by">
+          <button class="btn-gender" data-target="men-section">For Him</button>
+          <button class="btn-gender" data-target="women-section">For Her</button>
+        </nav>
+
+        <nav class="nav-group nav-main-group" aria-label="Collections">
+          <span class="nav-group-label">Collections</span>
+          <button class="nav-main-btn side-nav-item" id="discounts-btn">
+            <i class="fas fa-tags"></i>
+            <span>Discounts</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="signature-btn">
+            <i class="fas fa-star"></i>
+            <span>My Signature</span>
+            <span class="count-badge" id="signature-count">0</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="fav">
+            <i class="fas fa-heart"></i>
+            <span>Your Selection</span>
+            <span class="count-badge" id="selection-count">0</span>
+          </button>
+        </nav>
+
+        <div class="navbar-spacer"></div>
+
+        <nav class="nav-group account-group" aria-label="Account">
+          <div class="account-box" id="guest-box">
+            <a href="login.html" class="nav-link-btn side-nav-item">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="register.html" class="nav-link-btn side-nav-item accent">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <div class="account-box hidden" id="user-box">
+            <div class="user-chip">
+              <i class="fas fa-circle-user"></i>
+              <span id="username-display"></span>
+            </div>
+            <button class="nav-link-btn side-nav-item" id="logout-btn">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <section class="page-header" data-mark="E">
+        <div class="page-header-inner">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>About Us</span>
+          </div>
+          <span class="page-eyebrow">OUR STORY</span>
+          <h1 class="page-title">THE ART OF <span class="highlight">SCENT</span></h1>
+          <p class="page-description">
+            Essence was born from a simple belief: a fragrance should be worn like a second
+            skin — unmistakably yours, quietly unforgettable to everyone else.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner story-single">
+          <div class="content-kicker reveal" style="text-align: center">Since 2014</div>
+          <h2 class="content-heading reveal" style="text-align: center">
+            A Legacy, <span class="thin-highlight">Bottled</span>
+          </h2>
+          <div class="story-mark reveal">&ldquo;</div>
+          <div class="story-copy reveal">
+            <p>
+              What began as a single atelier above a flower market has grown into a house
+              trusted by fragrance lovers across eighteen countries — without ever handing
+              off the blending to anyone but our own perfumers.
+            </p>
+            <p>
+              Every Essence scent starts as a sketch, not a spreadsheet. Our perfumers work in
+              small batches, testing each accord against skin, season, and mood before it ever
+              earns a name. Nothing leaves the atelier until it feels inevitable.
+            </p>
+            <p>
+              We work with growers in Grasse, Mysore, and the Ta'if valley, paying for the
+              ingredient at its finest — not its cheapest — so the story in the bottle stays
+              honest from field to flacon.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count-to="12" data-suffix="+">0</span>
+          <span class="stat-label">Years of Craft</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count-to="46" data-suffix="">0</span>
+          <span class="stat-label">Signature Blends</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count-to="18" data-suffix="">0</span>
+          <span class="stat-label">Countries Reached</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-number" data-count-to="100" data-suffix="%">0</span>
+          <span class="stat-label">Cruelty-Free</span>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner">
+          <div class="content-kicker reveal" style="text-align:center;">What Guides Us</div>
+          <h2 class="content-heading reveal" style="text-align:center; margin-bottom:44px;">
+            Our <span class="thin-highlight">Values</span>
+          </h2>
+          <div class="values-grid">
+            <div class="value-card reveal">
+              <div class="value-icon"><i class="fas fa-seedling"></i></div>
+              <h3>Rare Ingredients</h3>
+              <p>Sourced in small lots from growers we've worked with for years, chosen for character, not cost.</p>
+            </div>
+            <div class="value-card reveal">
+              <div class="value-icon"><i class="fas fa-hand-sparkles"></i></div>
+              <h3>Handcrafted Batches</h3>
+              <p>Every blend is mixed and matured by hand in limited runs — never mass-produced on a line.</p>
+            </div>
+            <div class="value-card reveal">
+              <div class="value-icon"><i class="fas fa-leaf"></i></div>
+              <h3>Responsible Sourcing</h3>
+              <p>Cruelty-free always, with packaging we keep working to make lighter on the world.</p>
+            </div>
+            <div class="value-card reveal">
+              <div class="value-icon"><i class="fas fa-gem"></i></div>
+              <h3>Considered Exclusivity</h3>
+              <p>Some blends are made in quantities small enough that once they're gone, they're gone.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-panel">
+        <div class="quote-mark reveal">&ldquo;</div>
+        <p class="quote-text reveal">
+          A great fragrance shouldn't announce itself — it should simply linger in someone's
+          memory long after you've left the room.
+        </p>
+        <div class="quote-attribution reveal">Amira Khalil — Founder &amp; Master Perfumer</div>
+      </section>
+
+      <section class="page-cta-banner">
+        <h2 class="reveal">Find Your Signature</h2>
+        <p class="reveal">
+          Explore the full collection and discover the scent that was made to be worn by you.
+        </p>
+        <button class="hero-buy-btn btn-gender reveal" data-target="men-section">
+          <span>EXPLORE COLLECTION</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </section>
+
+      <footer id="main-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h3>Essence</h3>
+            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
+            <div class="footer-social">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping-returns.html">Shipping &amp; Returns</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for early access to new releases and exclusive offers.</p>
+            <form id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Essence. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/pages.js" defer></script>
+  </body>
+</html>

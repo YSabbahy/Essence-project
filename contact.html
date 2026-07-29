@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Get in touch with the Essence team for order questions, wholesale inquiries, or general support." />
+    <meta property="og:title" content="Contact - Essence" />
+    <meta property="og:description" content="Get in touch with the Essence team for order questions, wholesale inquiries, or general support." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Contact - Essence</title>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="mobile-topbar-logo">Essence</span>
+      <button
+        id="theme-toggle-mobile"
+        class="theme-toggle-btn theme-toggle-mobile"
+        aria-label="Toggle light mode"
+        title="Toggle light / dark mode"
+      >
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <div id="nav-overlay"></div>
+
+    <div id="navbar">
+      <button id="nav-close-btn" class="nav-close-btn" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="heading">
+        <a href="index.html"><h2>Essence</h2></a>
+        <div class="theme-toggle-wrap">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <span class="theme-label" id="theme-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <div id="navbar-buttons">
+        <nav class="nav-group gender-toggle" aria-label="Shop by">
+          <button class="btn-gender" data-target="men-section">For Him</button>
+          <button class="btn-gender" data-target="women-section">For Her</button>
+        </nav>
+
+        <nav class="nav-group nav-main-group" aria-label="Collections">
+          <span class="nav-group-label">Collections</span>
+          <button class="nav-main-btn side-nav-item" id="discounts-btn">
+            <i class="fas fa-tags"></i>
+            <span>Discounts</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="signature-btn">
+            <i class="fas fa-star"></i>
+            <span>My Signature</span>
+            <span class="count-badge" id="signature-count">0</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="fav">
+            <i class="fas fa-heart"></i>
+            <span>Your Selection</span>
+            <span class="count-badge" id="selection-count">0</span>
+          </button>
+        </nav>
+
+        <div class="navbar-spacer"></div>
+
+        <nav class="nav-group account-group" aria-label="Account">
+          <div class="account-box" id="guest-box">
+            <a href="login.html" class="nav-link-btn side-nav-item">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="register.html" class="nav-link-btn side-nav-item accent">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <div class="account-box hidden" id="user-box">
+            <div class="user-chip">
+              <i class="fas fa-circle-user"></i>
+              <span id="username-display"></span>
+            </div>
+            <button class="nav-link-btn side-nav-item" id="logout-btn">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <section class="page-header" data-mark="E">
+        <div class="page-header-inner">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Contact</span>
+          </div>
+          <span class="page-eyebrow">GET IN TOUCH</span>
+          <h1 class="page-title">WE'D LOVE <br /><span class="highlight">TO HEAR FROM YOU</span></h1>
+          <p class="page-description">
+            Questions about an order, a scent you can't quite place, or a partnership idea —
+            our team replies within one business day.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner contact-grid">
+          <div class="contact-form-panel reveal">
+            <div id="contact-form-view">
+              <h3>Send a Message</h3>
+              <p>Fill in the form and we'll get back to you shortly.</p>
+
+              <form id="contact-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contact-name">Full Name</label>
+                    <input type="text" id="contact-name" placeholder="Enter your full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" placeholder="Enter your email" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-subject">Subject</label>
+                  <select id="contact-subject">
+                    <option value="order">Order Question</option>
+                    <option value="product">Product / Scent Advice</option>
+                    <option value="returns">Shipping &amp; Returns</option>
+                    <option value="partnership">Partnership / Press</option>
+                    <option value="other">Something Else</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    rows="5"
+                    placeholder="Tell us how we can help"
+                    required
+                  ></textarea>
+                </div>
+
+                <p class="form-error" id="contact-form-error"></p>
+                <input type="submit" value="Send Message" class="auth-submit" />
+              </form>
+            </div>
+
+            <div id="contact-success-view" class="hidden">
+              <div class="contact-success">
+                <i class="fas fa-circle-check"></i>
+                <h3>Message Sent</h3>
+                <p>Thank you for reaching out. A member of our team will reply within one business day.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-side reveal">
+            <div class="contact-info-list">
+              <div class="contact-info-card">
+                <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <h4>Email Us</h4>
+                  <a href="mailto:hello@essence-parfums.com">hello@essence-parfums.com</a>
+                </div>
+              </div>
+              <div class="contact-info-card">
+                <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <h4>Call Us</h4>
+                  <a href="tel:+18005550142">+1 (800) 555-0142</a>
+                  <p>Mon–Fri, 9:00 AM – 6:00 PM</p>
+                </div>
+              </div>
+              <div class="contact-info-card">
+                <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+                <div>
+                  <h4>Visit the Atelier</h4>
+                  <p>14 Rue des Parfumeurs, Grasse, France</p>
+                </div>
+              </div>
+              <div class="contact-info-card">
+                <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                  <h4>Boutique Hours</h4>
+                  <p>Tuesday – Sunday, 10:00 AM – 7:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-social-row">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="main-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h3>Essence</h3>
+            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
+            <div class="footer-social">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping-returns.html">Shipping &amp; Returns</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for early access to new releases and exclusive offers.</p>
+            <form id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Essence. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/pages.js" defer></script>
+  </body>
+</html>

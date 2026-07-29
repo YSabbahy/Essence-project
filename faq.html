@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Answers to common questions about Essence orders, shipping, returns, and fragrance care." />
+    <meta property="og:title" content="FAQ - Essence" />
+    <meta property="og:description" content="Answers to common questions about Essence orders, shipping, returns, and fragrance care." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>FAQ - Essence</title>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="mobile-topbar-logo">Essence</span>
+      <button
+        id="theme-toggle-mobile"
+        class="theme-toggle-btn theme-toggle-mobile"
+        aria-label="Toggle light mode"
+        title="Toggle light / dark mode"
+      >
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <div id="nav-overlay"></div>
+
+    <div id="navbar">
+      <button id="nav-close-btn" class="nav-close-btn" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="heading">
+        <a href="index.html"><h2>Essence</h2></a>
+        <div class="theme-toggle-wrap">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <span class="theme-label" id="theme-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <div id="navbar-buttons">
+        <nav class="nav-group gender-toggle" aria-label="Shop by">
+          <button class="btn-gender" data-target="men-section">For Him</button>
+          <button class="btn-gender" data-target="women-section">For Her</button>
+        </nav>
+
+        <nav class="nav-group nav-main-group" aria-label="Collections">
+          <span class="nav-group-label">Collections</span>
+          <button class="nav-main-btn side-nav-item" id="discounts-btn">
+            <i class="fas fa-tags"></i>
+            <span>Discounts</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="signature-btn">
+            <i class="fas fa-star"></i>
+            <span>My Signature</span>
+            <span class="count-badge" id="signature-count">0</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="fav">
+            <i class="fas fa-heart"></i>
+            <span>Your Selection</span>
+            <span class="count-badge" id="selection-count">0</span>
+          </button>
+        </nav>
+
+        <div class="navbar-spacer"></div>
+
+        <nav class="nav-group account-group" aria-label="Account">
+          <div class="account-box" id="guest-box">
+            <a href="login.html" class="nav-link-btn side-nav-item">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="register.html" class="nav-link-btn side-nav-item accent">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <div class="account-box hidden" id="user-box">
+            <div class="user-chip">
+              <i class="fas fa-circle-user"></i>
+              <span id="username-display"></span>
+            </div>
+            <button class="nav-link-btn side-nav-item" id="logout-btn">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <section class="page-header" data-mark="?">
+        <div class="page-header-inner">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>FAQ</span>
+          </div>
+          <span class="page-eyebrow">HELP CENTER</span>
+          <h1 class="page-title">FREQUENTLY <span class="highlight">ASKED</span></h1>
+          <p class="page-description">
+            Everything you need to know about orders, shipping, our fragrances, and your
+            account — search below or browse by topic.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner narrow">
+          <div class="faq-search reveal">
+            <i class="fas fa-search"></i>
+            <input type="text" id="faq-search-input" placeholder="Search a question..." />
+          </div>
+
+          <div class="faq-categories reveal">
+            <button class="faq-cat-btn active" data-category="all">All Topics</button>
+            <button class="faq-cat-btn" data-category="orders">Orders</button>
+            <button class="faq-cat-btn" data-category="shipping">Shipping</button>
+            <button class="faq-cat-btn" data-category="products">Products</button>
+            <button class="faq-cat-btn" data-category="account">Account</button>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item reveal" data-category="orders">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Orders</span>
+                  Can I change or cancel my order after placing it?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  If your order hasn't shipped yet, email us right away and we'll do our best
+                  to adjust or cancel it. Once it's marked as shipped, it can no longer be
+                  changed — but you're always welcome to start a return.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="orders">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Orders</span>
+                  What payment methods do you accept?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  We accept all major credit and debit cards. At checkout you'll also see
+                  regional options such as digital wallets where available in your country.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="shipping">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Shipping</span>
+                  How long will my order take to arrive?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  Standard shipping takes 5–7 business days, Express takes 2–3 business days,
+                  and international orders typically take 7–14 business days. You can find
+                  full details on our Shipping &amp; Returns page.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="shipping">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Shipping</span>
+                  Do you ship internationally?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  Yes — we currently ship to over 50 countries. Duties and customs fees for
+                  most destinations are calculated and paid at checkout, so there are no
+                  surprises on delivery.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="shipping">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Shipping</span>
+                  How do I return or exchange a fragrance?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  Email us within 30 days of delivery and we'll send a prepaid return label.
+                  Unopened bottles in their original box qualify for a full refund — see our
+                  Shipping &amp; Returns page for the full policy.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="products">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Products</span>
+                  How long does a bottle typically last?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  With normal daily wear (2–3 sprays), a 100ml bottle lasts most people
+                  four to six months. Storing it away from direct sunlight and heat helps
+                  the fragrance keep its character for longer.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="products">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Products</span>
+                  Are your fragrances cruelty-free?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  Yes, every Essence fragrance is cruelty-free from formulation to finished
+                  bottle. We never test on animals, and none of our suppliers are permitted
+                  to either.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="products">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Products</span>
+                  Can I get a sample before buying a full bottle?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  Many of our fragrances are available as discovery sizes. Reach out through
+                  our Contact page and our team can point you to the closest match for the
+                  scent you're curious about.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="account">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Account</span>
+                  Do I need an account to place an order?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  No — you can check out as a guest. Creating an account simply lets you save
+                  your Selection and Signature scents and track past orders more easily.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item reveal" data-category="account">
+              <button class="faq-question">
+                <span class="faq-question-text">
+                  <span class="faq-cat-tag">Account</span>
+                  How do I reset my password?
+                </span>
+                <span class="faq-toggle-icon"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="faq-answer-wrap">
+                <p class="faq-answer">
+                  On the sign-in page, select "Forgot password" and follow the emailed link to
+                  choose a new one. If the email doesn't arrive within a few minutes, check
+                  your spam folder or contact us directly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-empty-state" id="faq-empty-state">
+            <i class="fas fa-magnifying-glass"></i>
+            <p>No questions match your search. Try a different word, or reach out below.</p>
+          </div>
+
+          <div class="faq-cta reveal">
+            <p>Still didn't find your answer?</p>
+            <a href="contact.html" class="hero-buy-btn" style="display:inline-flex; text-decoration:none;">
+              <span>CONTACT OUR TEAM</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer id="main-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h3>Essence</h3>
+            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
+            <div class="footer-social">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping-returns.html">Shipping &amp; Returns</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for early access to new releases and exclusive offers.</p>
+            <form id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Essence. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/pages.js" defer></script>
+  </body>
+</html>

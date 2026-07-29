@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create an Essence account to start shopping our luxury fragrance collection." />
+    <meta property="og:title" content="Register - Essence" />
+    <meta property="og:description" content="Create an Essence account to start shopping our luxury fragrance collection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Register - Essence</title>
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-header">
+          <a href="index.html" class="auth-logo">Essence</a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join Essence for early access to new releases and exclusive offers.</p>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Choose a username" autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Choose a password" autocomplete="new-password" />
+          </div>
+
+          <p class="form-error" id="register-error"></p>
+
+          <input type="submit" value="Sign Up" class="auth-submit" id="sign-up" />
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log In</a></p>
+      </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/register.js" defer></script>
+  </body>
+</html>

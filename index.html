@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover Essence's collection of luxury perfumes for men and women, crafted in small batches from the world's finest ingredients." />
+    <meta property="og:title" content="Essence - Luxury Perfumes" />
+    <meta property="og:description" content="Discover Essence's collection of luxury perfumes for men and women, crafted in small batches from the world's finest ingredients." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Essence - Luxury Perfumes</title>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="mobile-topbar-logo">Essence</span>
+      <button
+        id="theme-toggle-mobile"
+        class="theme-toggle-btn theme-toggle-mobile"
+        aria-label="Toggle light mode"
+        title="Toggle light / dark mode"
+      >
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <div id="nav-overlay"></div>
+
+    <div id="navbar">
+      <button id="nav-close-btn" class="nav-close-btn" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="heading">
+       <a href="index.html"><h2>Essence</h2></a>
+        <div class="theme-toggle-wrap">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <span class="theme-label" id="theme-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <div id="navbar-buttons">
+        <nav class="nav-group gender-toggle" aria-label="Shop by">
+          <button class="btn-gender" data-target="men-section">For Him</button>
+          <button class="btn-gender" data-target="women-section">For Her</button>
+        </nav>
+
+        <nav class="nav-group nav-main-group" aria-label="Collections">
+          <span class="nav-group-label">Collections</span>
+          <button class="nav-main-btn side-nav-item" id="discounts-btn">
+            <i class="fas fa-tags"></i>
+            <span>Discounts</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="signature-btn">
+            <i class="fas fa-star"></i>
+            <span>My Signature</span>
+            <span class="count-badge" id="signature-count">0</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="fav">
+            <i class="fas fa-heart"></i>
+            <span>Your Selection</span>
+            <span class="count-badge" id="selection-count">0</span>
+          </button>
+        </nav>
+
+        <div class="navbar-spacer"></div>
+
+        <nav class="nav-group account-group" aria-label="Account">
+          <div class="account-box" id="guest-box">
+            <a href="login.html" class="nav-link-btn side-nav-item">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="register.html" class="nav-link-btn side-nav-item accent">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <div class="account-box hidden" id="user-box">
+            <div class="user-chip">
+              <i class="fas fa-circle-user"></i>
+              <span id="username-display"></span>
+            </div>
+            <button class="nav-link-btn side-nav-item" id="logout-btn">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <section class="hero-section" id="hero">
+  <div class="hero-container">
+
+    <div class="hero-content">
+      <span class="hero-subtitle">HAUTE PARFUMERIE</span>
+      <h1 class="hero-title">ELEVATE YOUR <br><span class="highlight">PRESENCE</span></h1>
+
+      <p class="hero-description">
+        Discover an exclusive world of luxury fragrances. From bold, dark leather notes to delicate floral accents—find your unforgettable signature scent.
+      </p>
+
+      <div class="hero-actions">
+        <button class="hero-buy-btn btn-gender" data-target="men-section">
+          <span>EXPLORE COLLECTION</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="brand-categories">
+        <button class="category-link btn-gender" data-target="men-section">MEN's</button>
+        <span class="cat-dot">•</span>
+        <button class="category-link btn-gender" data-target="women-section">WOMEN's</button>
+        <span class="cat-dot">•</span>
+        <button class="category-link" id="hero-discounts-btn">DISCOUNTS</button>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="hero-visual">
+      <div class="bottle-card">
+        <img src="images/hero-bottle-dark.webp" alt="Signature Perfume Collection" class="hero-bottle-img theme-img-dark">
+        <img src="images/hero-bottle-light.webp" alt="Signature Perfume Collection" class="hero-bottle-img theme-img-light">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <div id="main-content">
+      <section class="products-section" id="discounts-section" hidden>
+        <h2 class="section-title discounts-title reveal">Discounts</h2>
+
+        <div class="product-grid">
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-15%</span>
+              <img src="images/men-02.webp" alt="Golden Amber" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Golden Amber</h3>
+            <div class="price-row">
+              <span class="price-old">$210.00</span>
+              <span class="price-current">$178.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-20%</span>
+              <img src="images/men-04.webp" alt="Dark Incense" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Dark Incense</h3>
+            <div class="price-row">
+              <span class="price-old">$250.00</span>
+              <span class="price-current">$200.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-10%</span>
+              <img src="images/men-06.webp" alt="Saffron Bloom" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Saffron Bloom</h3>
+            <div class="price-row">
+              <span class="price-old">$225.00</span>
+              <span class="price-current">$202.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-25%</span>
+              <img src="images/men-08.webp" alt="White Oud" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>White Oud</h3>
+            <div class="price-row">
+              <span class="price-old">$275.00</span>
+              <span class="price-current">$206.25</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-15%</span>
+              <img src="images/women/women-01.webp" alt="Rose Élixir" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Rose Élixir</h3>
+            <div class="price-row">
+              <span class="price-old">$190.00</span>
+              <span class="price-current">$161.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-20%</span>
+              <img
+                src="images/women/women-03.webp"
+                alt="Jasmine Veil" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Jasmine Veil</h3>
+            <div class="price-row">
+              <span class="price-old">$205.00</span>
+              <span class="price-current">$164.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-10%</span>
+              <img
+                src="images/women/women-05.webp"
+                alt="Amber Blossom" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Amber Blossom</h3>
+            <div class="price-row">
+              <span class="price-old">$230.00</span>
+              <span class="price-current">$207.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="products-section" id="men-section">
+        <h2 class="section-title reveal">For Him</h2>
+
+        <div class="product-grid">
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/men-01.webp" alt="Midnight Oud" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Midnight Oud</h3>
+            <div class="price-row">
+              <span class="price-current">$180.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-15%</span>
+              <img src="images/men-02.webp" alt="Golden Amber" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Golden Amber</h3>
+            <div class="price-row">
+              <span class="price-old">$210.00</span>
+              <span class="price-current">$178.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/men-03.webp" alt="Velvet Rose" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Velvet Rose</h3>
+            <div class="price-row">
+              <span class="price-current">$195.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-20%</span>
+              <img src="images/men-04.webp" alt="Dark Incense" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Dark Incense</h3>
+            <div class="price-row">
+              <span class="price-old">$250.00</span>
+              <span class="price-current">$200.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/men-05.webp" alt="Noir Musk" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Noir Musk</h3>
+            <div class="price-row">
+              <span class="price-current">$165.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-10%</span>
+              <img src="images/men-06.webp" alt="Saffron Bloom" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Saffron Bloom</h3>
+            <div class="price-row">
+              <span class="price-old">$225.00</span>
+              <span class="price-current">$202.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/men-07.webp" alt="Ember Wood" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Ember Wood</h3>
+            <div class="price-row">
+              <span class="price-current">$240.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-25%</span>
+              <img src="images/men-08.webp" alt="White Oud" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>White Oud</h3>
+            <div class="price-row">
+              <span class="price-old">$275.00</span>
+              <span class="price-current">$206.25</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/men-09.webp" alt="Suede Vetiver" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Suede Vetiver</h3>
+            <div class="price-row">
+              <span class="price-current">$215.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+        </div>
+      </section>
+      <section class="products-section" id="women-section">
+        <h2 class="section-title reveal">For Her</h2>
+
+        <div class="product-grid">
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-15%</span>
+              <img src="images/women/women-01.webp" alt="Rose Élixir" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Rose Élixir</h3>
+            <div class="price-row">
+              <span class="price-old">$190.00</span>
+              <span class="price-current">$161.50</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/women/women-02.webp" alt="Iris Silk" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Iris Silk</h3>
+            <div class="price-row">
+              <span class="price-current">$175.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-20%</span>
+              <img
+                src="images/women/women-03.webp"
+                alt="Jasmine Veil" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Jasmine Veil</h3>
+            <div class="price-row">
+              <span class="price-old">$205.00</span>
+              <span class="price-current">$164.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/women/women-04.webp" alt="Blush Peony" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Blush Peony</h3>
+            <div class="price-row">
+              <span class="price-current">$160.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge">-10%</span>
+              <img
+                src="images/women/women-05.webp"
+                alt="Amber Blossom" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>Amber Blossom</h3>
+            <div class="price-row">
+              <span class="price-old">$230.00</span>
+              <span class="price-current">$207.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+          <div class="product-card reveal">
+            <div class="image-wrapper">
+              <span class="discount-badge" hidden>-0%</span>
+              <img src="images/women/women-06.webp" alt="White Tuberose" loading="lazy" />
+              <div class="card-actions">
+                <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <h3>White Tuberose</h3>
+            <div class="price-row">
+              <span class="price-current">$185.00</span>
+            </div>
+          <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+          </div>
+        </div>
+      </section>
+      <section class="products-section selectionSection" hidden>
+        <h2 class="section-title reveal">Your Selection</h2>
+        <div class="product-grid"></div>
+      </section>
+      <section class="products-section signatureSection" hidden>
+        <h2 class="section-title reveal">My Signature</h2>
+        <div class="product-grid"></div>
+      </section>
+
+      <footer id="main-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h3>Essence</h3>
+            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
+            <div class="footer-social">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping-returns.html">Shipping &amp; Returns</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for early access to new releases and exclusive offers.</p>
+            <form id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Essence. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+<div id="order-modal-overlay">
+  <div class="order-modal">
+    <button id="order-modal-close" class="order-modal-close" aria-label="Close modal">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div id="order-form-view">
+      <h3 class="order-modal-title">Complete Your Order</h3>
+      <p class="order-modal-product">Product: <span id="order-product-name">-</span> (<span id="order-product-price">$0.00</span>)</p>
+
+      <form id="order-form" novalidate>
+        <div class="form-group">
+          <label for="order-name">Full Name</label>
+          <input type="text" id="order-name" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="order-email">Email</label>
+          <input type="email" id="order-email" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="order-phone">Phone Number</label>
+          <input type="tel" id="order-phone" placeholder="Enter your phone number" required />
+        </div>
+        <div class="form-group">
+          <label for="order-address">Shipping Address</label>
+          <input type="text" id="order-address" placeholder="Enter your address" required />
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" id="qty-decrease">-</button>
+            <input type="number" id="order-qty" value="1" min="1" max="20" />
+            <button type="button" class="qty-btn" id="qty-increase">+</button>
+          </div>
+        </div>
+        <div class="order-modal-total">
+          <span>Total:</span>
+          <span id="order-total-price">$0.00</span>
+        </div>
+        <p class="form-error" id="order-form-error"></p>
+        <input type="submit" value="Confirm Order" class="auth-submit" />
+      </form>
+    </div>
+
+    <div id="order-success-view" class="hidden">
+      <div class="order-modal-success">
+        <i class="fas fa-circle-check"></i>
+        <h3>Order Placed!</h3>
+        <p>Thank you for your order. We will contact you shortly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="js/theme.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
+  </body>
+</html>

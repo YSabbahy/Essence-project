@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Everything you need to know about Essence shipping tiers, delivery timelines, and our returns policy." />
+    <meta property="og:title" content="Shipping & Returns - Essence" />
+    <meta property="og:description" content="Everything you need to know about Essence shipping tiers, delivery timelines, and our returns policy." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-bottle-light.webp" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="48x48" href="images/favicon-48.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <title>Shipping &amp; Returns - Essence</title>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="mobile-topbar-logo">Essence</span>
+      <button
+        id="theme-toggle-mobile"
+        class="theme-toggle-btn theme-toggle-mobile"
+        aria-label="Toggle light mode"
+        title="Toggle light / dark mode"
+      >
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+
+    <div id="nav-overlay"></div>
+
+    <div id="navbar">
+      <button id="nav-close-btn" class="nav-close-btn" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div id="heading">
+        <a href="index.html"><h2>Essence</h2></a>
+        <div class="theme-toggle-wrap">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle light mode"
+            title="Toggle light / dark mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <span class="theme-label" id="theme-label">Dark Mode</span>
+        </div>
+      </div>
+
+      <div id="navbar-buttons">
+        <nav class="nav-group gender-toggle" aria-label="Shop by">
+          <button class="btn-gender" data-target="men-section">For Him</button>
+          <button class="btn-gender" data-target="women-section">For Her</button>
+        </nav>
+
+        <nav class="nav-group nav-main-group" aria-label="Collections">
+          <span class="nav-group-label">Collections</span>
+          <button class="nav-main-btn side-nav-item" id="discounts-btn">
+            <i class="fas fa-tags"></i>
+            <span>Discounts</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="signature-btn">
+            <i class="fas fa-star"></i>
+            <span>My Signature</span>
+            <span class="count-badge" id="signature-count">0</span>
+          </button>
+          <button class="nav-main-btn side-nav-item" id="fav">
+            <i class="fas fa-heart"></i>
+            <span>Your Selection</span>
+            <span class="count-badge" id="selection-count">0</span>
+          </button>
+        </nav>
+
+        <div class="navbar-spacer"></div>
+
+        <nav class="nav-group account-group" aria-label="Account">
+          <div class="account-box" id="guest-box">
+            <a href="login.html" class="nav-link-btn side-nav-item">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="register.html" class="nav-link-btn side-nav-item accent">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <div class="account-box hidden" id="user-box">
+            <div class="user-chip">
+              <i class="fas fa-circle-user"></i>
+              <span id="username-display"></span>
+            </div>
+            <button class="nav-link-btn side-nav-item" id="logout-btn">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div id="main-content">
+      <section class="page-header" data-mark="E">
+        <div class="page-header-inner">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Shipping &amp; Returns</span>
+          </div>
+          <span class="page-eyebrow">DELIVERY &amp; POLICY</span>
+          <h1 class="page-title">FROM OUR ATELIER <br /><span class="highlight">TO YOUR DOOR</span></h1>
+          <p class="page-description">
+            Every order is hand-packed in Grasse and shipped with care. Here's exactly what to
+            expect, and how easy it is to return something that isn't quite your scent.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner">
+          <div class="content-kicker reveal" style="text-align:center;">Shipping Options</div>
+          <h2 class="content-heading reveal" style="text-align:center; margin-bottom:44px;">
+            Choose Your <span class="thin-highlight">Delivery</span>
+          </h2>
+
+          <div class="shipping-tiers">
+            <div class="tier-card reveal">
+              <div class="tier-icon"><i class="fas fa-box"></i></div>
+              <h3>Standard</h3>
+              <div class="tier-price">$6.00 · Free over $150</div>
+              <p class="tier-time">5–7 business days</p>
+              <ul>
+                <li><i class="fas fa-check"></i>Tracked from dispatch to doorstep</li>
+                <li><i class="fas fa-check"></i>Available in 18 countries</li>
+                <li><i class="fas fa-check"></i>Signature not required</li>
+              </ul>
+            </div>
+
+            <div class="tier-card featured reveal">
+              <span class="tier-badge">Most Popular</span>
+              <div class="tier-icon"><i class="fas fa-truck-fast"></i></div>
+              <h3>Express</h3>
+              <div class="tier-price">$16.00</div>
+              <p class="tier-time">2–3 business days</p>
+              <ul>
+                <li><i class="fas fa-check"></i>Priority handling in the atelier</li>
+                <li><i class="fas fa-check"></i>Real-time tracking with SMS updates</li>
+                <li><i class="fas fa-check"></i>Signature on delivery</li>
+              </ul>
+            </div>
+
+            <div class="tier-card reveal">
+              <div class="tier-icon"><i class="fas fa-earth-europe"></i></div>
+              <h3>International</h3>
+              <div class="tier-price">From $22.00</div>
+              <p class="tier-time">7–14 business days</p>
+              <ul>
+                <li><i class="fas fa-check"></i>Duties &amp; customs handled at checkout</li>
+                <li><i class="fas fa-check"></i>Ships to 40+ additional countries</li>
+                <li><i class="fas fa-check"></i>Fully insured in transit</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner narrow">
+          <div class="content-kicker reveal" style="text-align:center;">What Happens Next</div>
+          <h2 class="content-heading reveal" style="text-align:center; margin-bottom:50px;">
+            Your Order's <span class="thin-highlight">Journey</span>
+          </h2>
+
+          <div class="timeline">
+            <div class="timeline-track"></div>
+            <div class="timeline-progress"></div>
+
+            <div class="timeline-step">
+              <div class="timeline-dot"><i class="fas fa-receipt"></i></div>
+              <h4>Order Confirmed</h4>
+              <p>You'll receive an email receipt the moment your order is placed, with an estimated delivery window.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"><i class="fas fa-flask"></i></div>
+              <h4>Hand-Packed in the Atelier</h4>
+              <p>Your bottle is inspected, wrapped, and boxed by hand in Grasse — usually within one business day.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"><i class="fas fa-plane-departure"></i></div>
+              <h4>Shipped &amp; Tracked</h4>
+              <p>A tracking link lands in your inbox as soon as your parcel leaves the atelier.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-dot"><i class="fas fa-house-circle-check"></i></div>
+              <h4>Delivered</h4>
+              <p>Your fragrance arrives at your door, ready to unbox. We hope it's worth the wait.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-inner">
+          <div class="content-kicker reveal" style="text-align:center;">Changed Your Mind?</div>
+          <h2 class="content-heading reveal" style="text-align:center; margin-bottom:44px;">
+            Easy <span class="thin-highlight">Returns</span>
+          </h2>
+
+          <div class="returns-steps">
+            <div class="return-step reveal">
+              <span class="step-num">01</span>
+              <h4>Start a Return</h4>
+              <p>Email us within 30 days of delivery with your order number — no login required.</p>
+            </div>
+            <div class="return-step reveal">
+              <span class="step-num">02</span>
+              <h4>We Send a Label</h4>
+              <p>A prepaid return label arrives by email within 24 hours, ready to print.</p>
+            </div>
+            <div class="return-step reveal">
+              <span class="step-num">03</span>
+              <h4>Pack It Up</h4>
+              <p>Unopened, unused bottles in their original box qualify for a full refund.</p>
+            </div>
+            <div class="return-step reveal">
+              <span class="step-num">04</span>
+              <h4>Get Refunded</h4>
+              <p>Once we receive your return, refunds are issued to your original payment method within 5 business days.</p>
+            </div>
+          </div>
+
+          <div class="policy-note reveal" style="margin-top:36px;">
+            <i class="fas fa-circle-info"></i>
+            <p>
+              For hygiene reasons, opened bottles can only be returned if a fragrance arrived
+              damaged or isn't what you ordered. Discounted and limited-edition items are final
+              sale unless faulty. International customs fees are non-refundable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-cta-banner">
+        <h2 class="reveal">Still Have a Question?</h2>
+        <p class="reveal">Our team is happy to walk you through your order or a return, step by step.</p>
+        <a href="faq.html" class="hero-buy-btn" style="display:inline-flex; text-decoration:none;">
+          <span>VISIT THE FAQ</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </section>
+
+      <footer id="main-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h3>Essence</h3>
+            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
+            <div class="footer-social">
+              <a href="#" class="icon-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="icon-btn"><i class="fab fa-x-twitter"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="shipping-returns.html">Shipping &amp; Returns</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for early access to new releases and exclusive offers.</p>
+            <form id="newsletter-form">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Essence. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/pages.js" defer></script>
+  </body>
+</html>
