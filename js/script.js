@@ -363,11 +363,23 @@ const newsletterForm = document.getElementById('newsletter-form');
 const newsletterEmail = document.getElementById('newsletter-email');
 
 if (newsletterForm) {
-  newsletterForm.addEventListener('submit', e => {
+  newsletterForm.addEventListener('submit', async e => {
     e.preventDefault();
-    if (newsletterEmail) {
-      alert('Thanks for subscribing, ' + newsletterEmail.value + '!');
+    if (!newsletterEmail) return;
+
+    try {
+      const response = await fetch('http://localhost:5274/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail.value.trim() })
+      });
+      if (!response.ok) throw new Error('Subscribe failed');
+
+      showToast('Thanks for subscribing, ' + newsletterEmail.value + '!');
       newsletterEmail.value = '';
+    } catch (error) {
+      console.error(error);
+      showToast('Could not subscribe. Please try again.');
     }
   });
 }
@@ -563,3 +575,23 @@ if (heroDiscountsBtn && discountsBtn) {
 
   window.history.replaceState({}, '', window.location.pathname);
 })();
+
+function showToast(message) {
+  const old = document.getElementById('site-toast');
+  if (old) old.remove();
+
+  const toast = document.createElement('div');
+  toast.id = 'site-toast';
+  toast.setAttribute('role', 'status');
+  toast.textContent = message;
+  toast.style.cssText = `
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    z-index: 9999; max-width: 90%; padding: 16px 28px; text-align: center;
+    background: var(--bg-card); color: var(--text-primary);
+    border: 1px solid var(--accent-gold); font-size: 13px; letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  `;
+
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}

@@ -53,7 +53,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
   const successView = document.getElementById('contact-success-view');
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     if (errorEl) errorEl.textContent = '';
 
@@ -75,8 +75,27 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
       return;
     }
 
-    if (formView) formView.classList.add('hidden');
-    if (successView) successView.classList.remove('hidden');
+    const subject = document.getElementById('contact-subject');
+
+    try {
+      const response = await fetch('http://localhost:5274/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          subject: subject ? subject.value : '',
+          message: messageVal
+        })
+      });
+      if (!response.ok) throw new Error('Message failed');
+
+      if (formView) formView.classList.add('hidden');
+      if (successView) successView.classList.remove('hidden');
+    } catch (error) {
+      console.error(error);
+      if (errorEl) errorEl.textContent = 'Could not send your message. Please try again.';
+    }
   });
 })();
 
