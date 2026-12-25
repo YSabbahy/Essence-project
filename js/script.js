@@ -392,6 +392,8 @@ const orderFormError = document.getElementById('order-form-error');
 const QTY_MIN = 1;
 const QTY_MAX = 20;
 let currentUnitPrice = 0;
+let currentProductName = '';
+const API_URL = 'http://localhost:5274/api';
 
 function parsePrice(text) {
   const value = parseFloat(String(text).replace(/[^0-9.]/g, ''));
@@ -419,6 +421,7 @@ function updateOrderTotal() {
 
 function openOrderModal(name, priceText) {
   currentUnitPrice = parsePrice(priceText);
+  currentProductName = name;
 
   if (orderProductName) orderProductName.textContent = name;
   if (orderProductPrice) orderProductPrice.textContent = formatPrice(currentUnitPrice);
@@ -473,7 +476,7 @@ if (orderQtyInput) {
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 if (orderForm) {
-  orderForm.addEventListener('submit', e => {
+  orderForm.addEventListener('submit', async e => {
     e.preventDefault();
     if (orderFormError) orderFormError.textContent = '';
 
@@ -497,12 +500,43 @@ if (orderForm) {
       return;
     }
 
-    if (orderFormView) orderFormView.classList.add('hidden');
-    if (orderSuccessView) orderSuccessView.classList.remove('hidden');
+    const submitBtn = orderForm.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
 
-    setTimeout(() => {
-      closeOrderModal();
-    }, 2200);
+    try {
+      const productsResponse = await fetch(`${API_URL}/products`);
+      if (!productsResponse.ok) throw new Error('Could not load products');
+
+      const products = await productsResponse.json();
+      const product = products.find(p => p.name === currentProductName.trim());
+      if (!product) throw new Error('Product not found');
+
+      const response = await fetch(`${API_URL}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: clampQty(orderQtyInput ? orderQtyInput.value : 1),
+          customerName: name,
+          email,
+          phone,
+          address
+        })
+      });
+      if (!response.ok) throw new Error('Order failed');
+
+      if (orderFormView) orderFormView.classList.add('hidden');
+      if (orderSuccessView) orderSuccessView.classList.remove('hidden');
+
+      setTimeout(() => {
+        closeOrderModal();
+      }, 2200);
+    } catch (error) {
+      console.error(error);
+      if (orderFormError) orderFormError.textContent = 'Could not send your order. Please try again.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 const heroDiscountsBtn = document.getElementById('hero-discounts-btn');
