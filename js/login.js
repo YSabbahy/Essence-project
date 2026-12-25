@@ -1,9 +1,11 @@
+const API_URL = 'http://localhost:5274/api';
+
 const loginForm = document.querySelector('#login-form');
 const username = document.querySelector('#username');
 const password = document.querySelector('#password');
 const errorMsg = document.querySelector('#login-error');
 
-loginForm.addEventListener('submit', function (e) {
+loginForm.addEventListener('submit', async function (e) {
   e.preventDefault();
 
   const userVal = username.value.trim();
@@ -14,20 +16,25 @@ loginForm.addEventListener('submit', function (e) {
     return;
   }
 
-  const getUsername = localStorage.getItem('username');
-  const getPassword = localStorage.getItem('password');
+  errorMsg.textContent = '';
 
-  if (!getUsername || !getPassword) {
-    errorMsg.textContent = 'No account found. Please register first.';
-    return;
-  }
+  try {
+    const response = await fetch(`${API_URL}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: userVal, password: passVal })
+    });
 
-  if (getUsername === userVal && getPassword === passVal) {
-    errorMsg.textContent = '';
-    setTimeout(() => {
-      window.location.href = 'index.html';
-    }, 600);
-  } else {
-    errorMsg.textContent = 'Incorrect username or password.';
+    if (!response.ok) {
+      errorMsg.textContent = 'Incorrect username or password.';
+      return;
+    }
+
+    const data = await response.json();
+    localStorage.removeItem('password');
+    localStorage.setItem('username', data.username);
+    window.location.href = 'index.html';
+  } catch (error) {
+    errorMsg.textContent = 'Could not reach the server.';
   }
 });

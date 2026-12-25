@@ -1,10 +1,12 @@
+const API_URL = 'http://localhost:5274/api';
+
 const registerForm = document.querySelector('#register-form');
 const username = document.querySelector('#username');
 const email = document.querySelector('#email');
 const password = document.querySelector('#password');
 const errorMsg = document.querySelector('#register-error');
 
-registerForm.addEventListener('submit', function (e) {
+registerForm.addEventListener('submit', async function (e) {
   e.preventDefault();
 
   const userVal = username.value.trim();
@@ -16,18 +18,23 @@ registerForm.addEventListener('submit', function (e) {
     return;
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(emailVal)) {
-    errorMsg.textContent = 'Please enter a valid email address.';
-    return;
-  }
-
   errorMsg.textContent = '';
-  localStorage.setItem('username', userVal);
-  localStorage.setItem('email', emailVal);
-  localStorage.setItem('password', passVal);
 
-  setTimeout(() => {
+  try {
+    const response = await fetch(`${API_URL}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: userVal, email: emailVal, password: passVal })
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      errorMsg.textContent = data.message || 'Please check your details.';
+      return;
+    }
+
     window.location.href = 'login.html';
-  }, 600);
+  } catch (error) {
+    errorMsg.textContent = 'Could not reach the server.';
+  }
 });
