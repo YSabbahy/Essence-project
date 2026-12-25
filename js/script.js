@@ -595,3 +595,81 @@ function showToast(message) {
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 3500);
 }
+
+function createProductCard(product) {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <div class="image-wrapper">
+      <img loading="lazy" />
+      <div class="card-actions">
+        <button class="icon-btn heart-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+        <button class="icon-btn bag-btn" aria-label="Add to bag"><i class="fas fa-shopping-bag"></i></button>
+      </div>
+    </div>
+    <h3></h3>
+    <div class="price-row"><span class="price-current"></span></div>
+    <button class="shop-btn"><i class="fas fa-bag-shopping"></i> Shop Now</button>
+  `;
+
+  const img = card.querySelector('img');
+  img.src = product.imageUrl;
+  img.alt = product.name;
+  card.querySelector('h3').textContent = product.name;
+  card.querySelector('.price-current').textContent = formatPrice(product.price);
+
+  if (product.oldPrice > product.price) {
+    const old = document.createElement('span');
+    old.className = 'price-old';
+    old.textContent = formatPrice(product.oldPrice);
+    card.querySelector('.price-row').prepend(old);
+
+    const badge = document.createElement('span');
+    badge.className = 'discount-badge';
+    badge.textContent = `-${Math.round((1 - product.price / product.oldPrice) * 100)}%`;
+    card.querySelector('.image-wrapper').prepend(badge);
+  }
+
+  wireShopBtn(card.querySelector('.shop-btn'));
+  card.querySelector('.heart-btn').addEventListener('click', () => toggleFavorite(product.name, card));
+  card.querySelector('.bag-btn').addEventListener('click', () => toggleSignature(product.name, card));
+  return card;
+}
+
+function fillGrid(section, products) {
+  const grid = section ? section.querySelector('.product-grid') : null;
+  if (grid) grid.replaceChildren(...products.map(createProductCard));
+}
+
+async function loadProducts() {
+  if (!menSection && !womenSection) return;
+
+  try {
+    const response = await fetch(`${API_URL}/products`);
+    if (!response.ok) throw new Error('Could not load products');
+    const products = await response.json();
+
+    fillGrid(menSection, products.filter(p => p.category === 'Men'));
+    fillGrid(womenSection, products.filter(p => p.category === 'Women'));
+    fillGrid(discountsSection, products.filter(p => p.oldPrice > p.price));
+
+    [
+      [selectionGrid, favorites],
+      [signatureGrid, signature]
+    ].forEach(([grid, ids]) => {
+      if (!grid) return;
+      grid.querySelectorAll('.product-card').forEach(card => card.remove());
+      ids.forEach(id => {
+        const source = Array.from(allProductCards()).find(card => getProductId(card) === id);
+        if (source) addCardToGrid(grid, source, id);
+      });
+    });
+
+    favorites.forEach(id => syncHeartIcon(id, true));
+    signature.forEach(id => syncBagIcon(id, true));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+loadProducts();
