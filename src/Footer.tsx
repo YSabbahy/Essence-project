@@ -30,6 +30,7 @@ export const Footer = () => (
 
         <div className="footer-bottom">
           <p>&copy; 2026 Essence. All rights reserved.</p>
+          <p>Demo project for practice. Please do not enter real personal data.</p>
         </div>
       </footer>
 );
