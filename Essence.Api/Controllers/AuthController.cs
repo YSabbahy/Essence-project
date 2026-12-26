@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,7 +32,13 @@ public class AuthController : ControllerBase
 {
     private readonly UserManager<IdentityUser> _users;
 
-    public AuthController(UserManager<IdentityUser> users) => _users = users;
+    private readonly SignInManager<IdentityUser> _signIn;
+
+    public AuthController(UserManager<IdentityUser> users, SignInManager<IdentityUser> signIn)
+    {
+        _users = users;
+        _signIn = signIn;
+    }
 
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
@@ -48,17 +55,21 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginRequest request)
     {
-        var user = await _users.FindByNameAsync(request.Username);
-        if (user is null || await _users.IsLockedOutAsync(user))
-            return Unauthorized();
+        var result = await _signIn.PasswordSignInAsync(
+            request.Username, request.Password, isPersistent: true, lockoutOnFailure: true);
 
-        if (!await _users.CheckPasswordAsync(user, request.Password))
-        {
-            await _users.AccessFailedAsync(user);
-            return Unauthorized();
-        }
+        return result.Succeeded
+            ? Ok(new { username = request.Username })
+            : Unauthorized(new { message = "Wrong username or password." });
+    }
 
-        await _users.ResetAccessFailedCountAsync(user);
-        return Ok(new { username = user.UserName });
+    [Authorize, HttpGet("me")]
+    public IActionResult Me() => Ok(new { username = User.Identity!.Name });
+
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await _signIn.SignOutAsync();
+        return Ok();
     }
 }

@@ -14,5 +14,5 @@ public class ProductsController : ControllerBase
     public ProductsController(AppDbContext db) => _db = db;
 
     [HttpGet]
-    public async Task<List<Product>> GetAll() => await _db.Products.ToListAsync();
+    public async Task<List<Product>> GetAll() => await _db.Products.AsNoTracking().ToListAsync();
 }

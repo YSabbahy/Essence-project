@@ -1,10 +1,21 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getProducts, type Product } from "./api";
+import { API, getProducts, type Product } from "./api";
 import { fallbackProducts } from "./products";
 import { useStored } from "./useStored";
 import { OrderModal } from "./OrderModal";
 import { Footer } from "./Footer";
+import { usePageEffects } from "./usePageEffects";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Faq from "./pages/Faq";
+import Shipping from "./pages/Shipping";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import NotFound from "./pages/NotFound";
+
+const pages: Record<string, () => JSX.Element> = { about: About, contact: Contact, faq: Faq, "shipping-returns": Shipping, login: Login, register: Register };
+const readRoute = () => location.hash.replace(/^#\/?/, "").split("?")[0];
 
 type View = "all" | "discounts" | "signature" | "selection";
 const isNames = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
@@ -20,20 +31,44 @@ function App() {
   const [favorites, setFavorites] = useStored("essence-favorites", [], isNames);
   const [signature, setSignature] = useStored("essence-signature", [], isNames);
   const [theme, setTheme] = useState(() => { try { return localStorage.getItem("essence-theme") ?? "dark"; } catch { return "dark"; } });
-  const [user, setUser] = useState(() => { try { return localStorage.getItem("username"); } catch { return null; } });
+  const [user, setUser] = useState<string | null>(null);
   const light = theme === "light";
+  const [route, setRoute] = useState(readRoute);
+  const Page = route ? (pages[route] ?? NotFound) : null;
+  usePageEffects(route);
+
+  useEffect(() => {
+    fetch(`${API}/auth/me`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setUser(d?.username ?? null))
+      .catch(() => setUser(null));
+  }, [route]);
+  const closeOrder = useCallback(() => setOrder(null), []);
 
   useEffect(() => { getProducts().then(setProducts).catch(() => { /* keep the built-in list */ }); }, []);
   useEffect(() => { document.body.classList.toggle("light-mode", light); try { localStorage.setItem("essence-theme", light ? "light" : "dark"); } catch { /* ignore */ } }, [light]);
   useEffect(() => {
-    const section = new URLSearchParams(location.search).get("section");
-    if (section === "discounts-section") setView("discounts");
-    else if (section === "selection" || section === "signature") setView(section);
-    else if (section) scrollTo(section);
+    const sync = () => {
+      setRoute(readRoute());
+      setMenu(false);
+      const section = new URLSearchParams(location.hash.split("?")[1]).get("section");
+      if (section === "discounts-section") setView("discounts");
+      else if (section === "selection" || section === "signature") setView(section);
+      if (section) setTimeout(() => scrollTo(section), 50);
+      else window.scrollTo(0, 0);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
 
-  const show = (next: View, target: string) => { setView(next); setMenu(false); scrollTo(target); };
-  const logout = () => { try { localStorage.removeItem("username"); } catch { /* ignore */ } setUser(null); };
+  const show = (next: View, target: string) => { if (route) location.hash = "/"; setView(next); setMenu(false); setTimeout(() => scrollTo(target), 50); };
+  const logout = async () => {
+    try {
+      const res = await fetch(`${API}/auth/logout`, { method: "POST" });
+      if (res.ok) setUser(null);
+    } catch { /* server unreachable: stay signed in */ }
+  };
   const themeButton = (extra: string) => (
     <button className={`theme-toggle-btn ${extra}`} aria-label="Toggle light mode" onClick={() => setTheme(light ? "dark" : "light")}>
       <i className={`fas ${light ? "fa-sun" : "fa-moon"}`} />
@@ -56,8 +91,8 @@ function App() {
           return (
             <div className="product-card" key={p.id}>
               <div className="image-wrapper">
-                {p.oldPrice > p.price && <span className="discount-badge">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span>}
-                <img src={p.imageUrl} alt={p.name} loading="lazy" />
+                {p.oldPrice && p.oldPrice > p.price && <span className="discount-badge">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span>}
+                <img src={p.imageUrl} alt={p.name} width={640} height={800} loading="lazy" decoding="async" />
                 <div className="card-actions">
                   <button className={`icon-btn heart-btn ${fav ? "active" : ""}`} aria-label="Wishlist" aria-pressed={fav} onClick={() => setFavorites(toggle(favorites, p.name))}><i className={`${fav ? "fas" : "far"} fa-heart`} /></button>
                   <button className={`icon-btn bag-btn ${bag ? "active" : ""}`} aria-label="Signature" aria-pressed={bag} onClick={() => setSignature(toggle(signature, p.name))}><i className={`fas ${bag ? "fa-check" : "fa-shopping-bag"}`} /></button>
@@ -65,7 +100,7 @@ function App() {
               </div>
               <h3>{p.name}</h3>
               <div className="price-row">
-                {p.oldPrice > p.price && <span className="price-old">${p.oldPrice.toFixed(2)}</span>}
+                {p.oldPrice && p.oldPrice > p.price && <span className="price-old">${p.oldPrice.toFixed(2)}</span>}
                 <span className="price-current">${p.price.toFixed(2)}</span>
               </div>
               <button className="shop-btn" onClick={() => setOrder(p)}><i className="fas fa-bag-shopping" /> Shop Now</button>
@@ -75,6 +110,8 @@ function App() {
       </div>
     </section>
   );
+
+  if (Page && (route === "login" || route === "register")) return <div onClick={(e) => { if ((e.target as Element).closest(".theme-toggle-btn")) setTheme(light ? "dark" : "light"); }}><Page /></div>;
 
   return (
     <>
@@ -87,7 +124,7 @@ function App() {
       <div id="navbar" className={menu ? "open" : ""}>
         <button className="nav-close-btn" aria-label="Close menu" onClick={() => setMenu(false)}><i className="fas fa-times" /></button>
         <div id="heading">
-          <a href="./"><h2>Essence</h2></a>
+          <a href="#/"><h2>Essence</h2></a>
           <div className="theme-toggle-wrap">{themeButton("")}<span className="theme-label">{light ? "Light" : "Dark"} Mode</span></div>
         </div>
         <div id="navbar-buttons">
@@ -111,8 +148,8 @@ function App() {
                 </>
               ) : (
                 <>
-                  <a href="login.html" className="nav-link-btn side-nav-item"><i className="fas fa-right-to-bracket" /> <span>Sign In</span></a>
-                  <a href="register.html" className="nav-link-btn side-nav-item accent"><i className="fas fa-user-plus" /> <span>Sign Up</span></a>
+                  <a href="#/login" className="nav-link-btn side-nav-item"><i className="fas fa-right-to-bracket" /> <span>Sign In</span></a>
+                  <a href="#/register" className="nav-link-btn side-nav-item accent"><i className="fas fa-user-plus" /> <span>Sign Up</span></a>
                 </>
               )}
             </div>
@@ -120,6 +157,7 @@ function App() {
         </div>
       </div>
 
+      {Page ? <><Page /><Footer /></> : <>
       <section className="hero-section" id="hero">
         <div className="hero-container">
           <div className="hero-content">
@@ -147,12 +185,13 @@ function App() {
 
       <div id="main-content">
         {view === "all" && <>{section("men-section", "For Him", products.filter((p) => p.category === "Men"))}{section("women-section", "For Her", products.filter((p) => p.category === "Women"))}</>}
-        {view === "discounts" && section("discounts", "Discounts", products.filter((p) => p.oldPrice > p.price))}
+        {view === "discounts" && section("discounts", "Discounts", products.filter((p) => (p.oldPrice ?? 0) > p.price))}
         {view === "signature" && section("signature", "My Signature", products.filter((p) => signature.includes(p.name)))}
         {view === "selection" && section("selection", "Your Selection", products.filter((p) => favorites.includes(p.name)))}
         <Footer />
       </div>
-      {order && <OrderModal product={order} onClose={() => setOrder(null)} />}
+      </>}
+      {order && <OrderModal product={order} onClose={closeOrder} />}
     </>
   );
 }

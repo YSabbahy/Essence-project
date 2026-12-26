@@ -11,9 +11,20 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
   const clamp = (n: number) => Math.min(20, Math.max(1, Math.trunc(n) || 1));
 
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
     document.body.classList.add("nav-locked");
-    return () => document.body.classList.remove("nav-locked");
+    document.getElementById("order-name")?.focus();
+    return () => {
+      document.body.classList.remove("nav-locked");
+      opener?.focus();
+    };
   }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   useEffect(() => {
     if (status !== "done") return;
@@ -40,7 +51,7 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
 
   return (
     <div id="order-modal-overlay" className="open" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="order-modal" role="dialog" aria-modal="true">
+      <div className="order-modal" role="dialog" aria-modal="true" aria-label="Complete your order">
         <button className="order-modal-close" aria-label="Close modal" onClick={onClose}><i className="fas fa-times" /></button>
         {status === "done" ? (
           <div className="order-modal-success"><i className="fas fa-circle-check" /><h3>Order Placed!</h3><p>Thank you for your order. We will contact you shortly.</p></div>

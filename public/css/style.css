@@ -1882,3 +1882,13 @@ body.light-mode .theme-img-light {
     scroll-behavior: auto !important;
   }
 }
+
+/* Premium polish */
+.hero-title,.section-title,.page-title,#heading h2,.mobile-topbar-logo,.product-card h3,.auth-logo,.auth-title{font-family:"Cormorant Garamond",Georgia,serif}
+.hero-title,.section-title,.page-title{text-wrap:balance}
+.product-card h3{font-size:1.35rem}
+.price-row,.order-modal-total{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:var(--accent-gold);color:var(--accent-gold-text-on)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
