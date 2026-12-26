@@ -4,6 +4,7 @@ import { API, getProducts, type Product } from "./api";
 import { fallbackProducts } from "./products";
 import { useStored } from "./useStored";
 import { OrderModal } from "./OrderModal";
+import { QuickView, arrange, type Sort } from "./extras";
 import { Footer } from "./Footer";
 import { usePageEffects } from "./usePageEffects";
 import About from "./pages/About";
@@ -36,6 +37,15 @@ function App() {
   const [route, setRoute] = useState(readRoute);
   const Page = route ? (pages[route] ?? NotFound) : null;
   usePageEffects(route);
+  const [quick, setQuick] = useState<Product | null>(null);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("default");
+  const [toast, setToast] = useState("");
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 2200);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   useEffect(() => {
     fetch(`${API}/auth/me`)
@@ -94,10 +104,10 @@ function App() {
     </button>
   );
 
-  const section = (id: string, title: string, list: Product[]) => (
+  const section = (id: string, title: string, all: Product[], list = arrange(all, query, sort)) => (
     <section className="products-section" id={id}>
       <h2 className="section-title">{title}</h2>
-      {list.length === 0 && <p style={{ textAlign: "center" }}>Nothing here yet.</p>}
+      {list.length === 0 && <p style={{ textAlign: "center" }}>{all.length ? "No perfumes match your search." : "Nothing here yet."}</p>}
       <div className="product-grid">
         {list.map((p) => {
           const fav = favorites.includes(p.name), bag = signature.includes(p.name);
@@ -105,10 +115,10 @@ function App() {
             <div className="product-card" key={p.id}>
               <div className="image-wrapper">
                 {p.oldPrice != null && p.oldPrice > p.price && <span className="discount-badge">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span>}
-                <img src={p.imageUrl} alt={p.name} width={640} height={800} loading="lazy" decoding="async" />
+                <button className="quick-btn" aria-label={`Quick view: ${p.name}`} onClick={() => setQuick(p)}><img src={p.imageUrl} srcSet={`${p.imageUrl.replace(".webp", "-400.webp")} 400w, ${p.imageUrl} 640w`} sizes="(max-width: 768px) 45vw, 300px" alt={p.name} width={640} height={800} loading="lazy" decoding="async" /></button>
                 <div className="card-actions">
-                  <button className={`icon-btn heart-btn ${fav ? "active" : ""}`} aria-label="Wishlist" aria-pressed={fav} onClick={() => setFavorites(toggle(favorites, p.name))}><i className={`${fav ? "fas" : "far"} fa-heart`} /></button>
-                  <button className={`icon-btn bag-btn ${bag ? "active" : ""}`} aria-label="Signature" aria-pressed={bag} onClick={() => setSignature(toggle(signature, p.name))}><i className={`fas ${bag ? "fa-check" : "fa-shopping-bag"}`} /></button>
+                  <button className={`icon-btn heart-btn ${fav ? "active" : ""}`} aria-label="Wishlist" aria-pressed={fav} onClick={() => { setFavorites(toggle(favorites, p.name)); setToast(`${p.name} ${fav ? "removed from" : "added to"} Your Selection`); }}><i className={`${fav ? "fas" : "far"} fa-heart`} /></button>
+                  <button className={`icon-btn bag-btn ${bag ? "active" : ""}`} aria-label="Signature" aria-pressed={bag} onClick={() => { setSignature(toggle(signature, p.name)); setToast(`${p.name} ${bag ? "removed from" : "added to"} My Signature`); }}><i className={`fas ${bag ? "fa-check" : "fa-shopping-bag"}`} /></button>
                 </div>
               </div>
               <h3>{p.name}</h3>
@@ -197,6 +207,14 @@ function App() {
       </section>
 
       <div id="main-content">
+        <div className="shop-tools">
+          <input type="search" aria-label="Search perfumes" placeholder="Search perfumes" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <select aria-label="Sort by price" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+            <option value="default">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
         {view === "all" && <>{section("men-section", "For Him", products.filter((p) => p.category === "Men"))}{section("women-section", "For Her", products.filter((p) => p.category === "Women"))}</>}
         {view === "discounts" && section("discounts", "Discounts", products.filter((p) => (p.oldPrice ?? 0) > p.price))}
         {view === "signature" && section("signature", "My Signature", products.filter((p) => signature.includes(p.name)))}
@@ -204,6 +222,8 @@ function App() {
         <Footer />
       </div>
       </>}
+      {quick && <QuickView product={quick} onClose={() => setQuick(null)} onBuy={() => { setOrder(quick); setQuick(null); }} />}
+      <div className={`toast ${toast ? "show" : ""}`} role="status">{toast}</div>
       {order && <OrderModal product={order} onClose={closeOrder} />}
     </>
   );
