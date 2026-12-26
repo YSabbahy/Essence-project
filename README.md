@@ -2,6 +2,10 @@
 
 A demo perfume store built for practice. It is not a real shop.
 
+## Online demo
+The GitHub Pages version shows the design and browsing only. Sign up, sign in, orders,
+contact and newsletter need the .NET API, so run the project locally to try them.
+
 ## Features
 - Product catalogue with discounts, wishlist and "My Signature"
 - Order, contact and newsletter forms saved to the database

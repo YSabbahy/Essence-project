@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { post, type Product } from "./api";
+import { DEMO, DEMO_MESSAGE, post, type Product } from "./api";
 
 const fields = [["name", "Full Name", "text"], ["email", "Email", "email"], ["phone", "Phone Number", "tel"], ["address", "Shipping Address", "text"]] as const;
 
@@ -38,6 +38,7 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
     if (Object.values(form).some((v) => !v.trim())) return setError("Please fill in all fields.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address.");
     if (phone.replace(/\D/g, "").length < 8) return setError("Please enter a valid phone number.");
+    if (DEMO) return setError(DEMO_MESSAGE);
     setError("");
     setStatus("sending");
     try {

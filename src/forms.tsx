@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { API } from "./api";
+import { API, DEMO, DEMO_MESSAGE } from "./api";
 
 type Field = { name: string; label: string; type: string };
 const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -13,6 +13,7 @@ function Form({ id, fields, button, path, onDone }: { id: string; fields: Field[
     e.preventDefault();
     if (fields.some((f) => !values[f.name]?.trim())) return setError("Please fill in all fields.");
     if (fields.some((f) => f.type === "email" && !email.test(values[f.name].trim()))) return setError("Please enter a valid email address.");
+    if (DEMO) return setError(DEMO_MESSAGE);
     setError("");
     setBusy(true);
     try {

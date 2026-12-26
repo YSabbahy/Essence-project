@@ -3,6 +3,10 @@ export interface Order { productId: number; quantity: number; customerName: stri
 
 export const API = import.meta.env.VITE_API_URL ?? "/api";
 
+/** GitHub Pages serves only the front end, so there is no server to send forms to. */
+export const DEMO = location.hostname.endsWith("github.io");
+export const DEMO_MESSAGE = "This online demo has no server. This form works when you run the project locally.";
+
 export async function getProducts(): Promise<Product[]> {
   const res = await fetch(`${API}/products`);
   if (!res.ok) throw new Error("Could not load products");

@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { post } from "./api";
+import { DEMO, DEMO_MESSAGE, post } from "./api";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (DEMO) return setMessage(DEMO_MESSAGE);
     try {
       await post("newsletter", { email: email.trim() });
       setMessage("Thanks for subscribing!");
