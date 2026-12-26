@@ -1910,3 +1910,5 @@ body.light-mode .auth-header .fa-moon::before{content:"\f185"}
   .hero-section .hero-visual{order:-1;width:100%;display:flex;justify-content:center}
   .hero-section .hero-bottle-img{width:auto;max-width:70%;max-height:260px;object-fit:contain}
 }
+
+a.mobile-topbar-logo{text-decoration:none}

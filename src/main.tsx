@@ -63,6 +63,18 @@ function App() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  // A link to the page you're already on doesn't change the hash, so scroll up here.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element).closest("a")?.getAttribute("href");
+      if (!href?.startsWith("#/")) return;
+      if (href === "#/") setView("all");
+      if (href === (location.hash || "#/")) window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   const show = (next: View, target: string) => { if (route) location.hash = "/"; setView(next); setMenu(false); setTimeout(() => scrollTo(target), 50); };
   const logout = async () => {
     try {
@@ -118,7 +130,7 @@ function App() {
     <>
       <div className="mobile-topbar">
         <button className="mobile-menu-btn" aria-label="Open menu" onClick={() => setMenu(true)}><i className="fas fa-bars" /></button>
-        <span className="mobile-topbar-logo">Essence</span>
+        <a href="#/" className="mobile-topbar-logo">Essence</a>
         {themeButton("theme-toggle-mobile")}
       </div>
       <div id="nav-overlay" className={menu ? "open" : ""} onClick={() => setMenu(false)} />
