@@ -91,7 +91,7 @@ function App() {
           return (
             <div className="product-card" key={p.id}>
               <div className="image-wrapper">
-                {p.oldPrice && p.oldPrice > p.price && <span className="discount-badge">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span>}
+                {p.oldPrice != null && p.oldPrice > p.price && <span className="discount-badge">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span>}
                 <img src={p.imageUrl} alt={p.name} width={640} height={800} loading="lazy" decoding="async" />
                 <div className="card-actions">
                   <button className={`icon-btn heart-btn ${fav ? "active" : ""}`} aria-label="Wishlist" aria-pressed={fav} onClick={() => setFavorites(toggle(favorites, p.name))}><i className={`${fav ? "fas" : "far"} fa-heart`} /></button>
@@ -100,7 +100,7 @@ function App() {
               </div>
               <h3>{p.name}</h3>
               <div className="price-row">
-                {p.oldPrice && p.oldPrice > p.price && <span className="price-old">${p.oldPrice.toFixed(2)}</span>}
+                {p.oldPrice != null && p.oldPrice > p.price && <span className="price-old">${p.oldPrice.toFixed(2)}</span>}
                 <span className="price-current">${p.price.toFixed(2)}</span>
               </div>
               <button className="shop-btn" onClick={() => setOrder(p)}><i className="fas fa-bag-shopping" /> Shop Now</button>

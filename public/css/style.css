@@ -1892,3 +1892,21 @@ body.light-mode .theme-img-light {
 button,a{-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--accent-gold);color:var(--accent-gold-text-on)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Light theme fixes: readable headline accent, sun icon on sign-in pages */
+body.light-mode .hero-title .highlight,
+body.light-mode .page-title .highlight,
+body.light-mode #heading h2,
+body.light-mode .mobile-topbar-logo{background:linear-gradient(90deg,#7a5c14,#a8842c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body.light-mode .auth-header .fa-moon::before{content:"\f185"}
+
+/* Phones: stack the hero so the text stays readable */
+@media (max-width:600px){
+  .hero-section .hero-container{display:flex;flex-direction:column;gap:24px;padding:24px 20px;text-align:center}
+  .hero-section .hero-content{width:100%;max-width:100%;align-items:center}
+  .hero-section .hero-title{font-size:2.5rem;line-height:1.05}
+  .hero-section .hero-description{font-size:.95rem;line-height:1.6;margin-inline:auto}
+  .hero-section .hero-actions,.hero-section .brand-categories{justify-content:center}
+  .hero-section .hero-visual{order:-1;width:100%;display:flex;justify-content:center}
+  .hero-section .hero-bottle-img{width:auto;max-width:70%;max-height:260px;object-fit:contain}
+}
