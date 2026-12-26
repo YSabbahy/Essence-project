@@ -54,6 +54,7 @@ function App() {
       const section = new URLSearchParams(location.hash.split("?")[1]).get("section");
       if (section === "discounts-section") setView("discounts");
       else if (section === "selection" || section === "signature") setView(section);
+      else if (section) setView("all");
       if (section) setTimeout(() => scrollTo(section), 50);
       else window.scrollTo(0, 0);
     };
