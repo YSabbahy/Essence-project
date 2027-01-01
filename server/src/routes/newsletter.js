@@ -5,7 +5,7 @@ import { invalid, isEmail } from "../validate.js";
 export function newsletterRoutes(db, { writeLimit }) {
   const router = Router();
 
-  router.post("/", limiter(writeLimit), async (req, res) => {
+  router.post("/", limiter(writeLimit, db, "newsletter"), async (req, res) => {
     const { email } = req.body ?? {};
     if (!isEmail(email)) return invalid(res);
 

@@ -5,7 +5,7 @@ import { invalid, isEmail, isText } from "../validate.js";
 export function contactRoutes(db, { writeLimit }) {
   const router = Router();
 
-  router.post("/", limiter(writeLimit), async (req, res) => {
+  router.post("/", limiter(writeLimit, db, "contact"), async (req, res) => {
     const { name, email, subject = "", message } = req.body ?? {};
     const valid =
       isText(name, 100) && isEmail(email) &&

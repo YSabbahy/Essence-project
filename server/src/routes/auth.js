@@ -10,7 +10,7 @@ const LOCKOUT = "5 minutes";
 
 export async function authRoutes(db, { cookie, authLimit }) {
   const router = Router();
-  const guard = limiter(authLimit);
+  const guard = limiter(authLimit, db, "auth");
   // Checked for unknown usernames, so response time does not reveal which names exist.
   const dummyHash = await hashPassword("no-such-user");
 

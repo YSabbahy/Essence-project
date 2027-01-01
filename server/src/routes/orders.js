@@ -53,7 +53,7 @@ async function placeOrder(db, key, userId, order) {
 export function orderRoutes(db, { writeLimit }) {
   const router = Router();
 
-  router.post("/", limiter(writeLimit), async (req, res) => {
+  router.post("/", limiter(writeLimit, db, "orders"), async (req, res) => {
     const key = req.get("Idempotency-Key");
     if (!/^[\w-]{8,100}$/.test(key ?? ""))
       return res.status(400).json({ message: "A valid Idempotency-Key header is required." });

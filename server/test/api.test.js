@@ -17,13 +17,13 @@ beforeAll(async () => {
   const setup = new pg.Client({ connectionString: url });
   await setup.connect();
   await setup.query(
-    "DROP TABLE IF EXISTS sessions, orders, users, products, contact_messages, newsletter_subscribers CASCADE");
+    "DROP TABLE IF EXISTS sessions, orders, users, products, contact_messages, newsletter_subscribers, rate_limits CASCADE");
   await setup.end();
   db = await openDatabase(url);
   app = await createApp(db, NO_LIMITS);
 });
 beforeEach(async () => {
-  await db.query("TRUNCATE orders, sessions, users RESTART IDENTITY");
+  await db.query("TRUNCATE orders, sessions, users, rate_limits RESTART IDENTITY");
   await db.query("UPDATE products SET stock = 10");
 });
 afterAll(() => db?.end());

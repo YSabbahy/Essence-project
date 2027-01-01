@@ -1,7 +1,35 @@
 import { rateLimit } from "express-rate-limit";
 
-export const limiter = (limit) =>
+/** Keeps the counters in PostgreSQL, so every instance shares them. */
+const pgStore = (db, prefix) => ({
+  windowMs: 0,
+  init({ windowMs }) {
+    this.windowMs = windowMs;
+  },
+  async increment(key) {
+    // One statement, so two requests can never read the same count.
+    const { rows } = await db.query(
+      `INSERT INTO rate_limits AS r (key, hits, reset_at)
+       VALUES ($1, 1, now() + $2 * interval '1 millisecond')
+       ON CONFLICT (key) DO UPDATE SET
+         hits = CASE WHEN r.reset_at <= now() THEN 1 ELSE r.hits + 1 END,
+         reset_at = CASE WHEN r.reset_at <= now() THEN EXCLUDED.reset_at ELSE r.reset_at END
+       RETURNING hits, reset_at`,
+      [prefix + key, this.windowMs],
+    );
+    return { totalHits: rows[0].hits, resetTime: rows[0].reset_at };
+  },
+  async decrement(key) {
+    await db.query("UPDATE rate_limits SET hits = GREATEST(hits - 1, 0) WHERE key = $1", [prefix + key]);
+  },
+  async resetKey(key) {
+    await db.query("DELETE FROM rate_limits WHERE key = $1", [prefix + key]);
+  },
+});
+
+export const limiter = (limit, db, name) =>
   rateLimit({
+    ...(db && { store: pgStore(db, `${name}:`) }),
     windowMs: 15 * 60 * 1000,
     limit,
     standardHeaders: "draft-8",
