@@ -48,7 +48,7 @@ function App() {
   }, [toast]);
 
   useEffect(() => {
-    fetch(`${API}/auth/me`)
+    fetch(`${API}/auth/me`, { credentials: "include" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setUser(d?.username ?? null))
       .catch(() => setUser(null));
@@ -88,7 +88,7 @@ function App() {
   const show = (next: View, target: string) => { if (route) location.hash = "/"; setView(next); setMenu(false); setTimeout(() => scrollTo(target), 50); };
   const logout = async () => {
     try {
-      const res = await fetch(`${API}/auth/logout`, { method: "POST" });
+      const res = await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
       if (res.ok) setUser(null);
     } catch { /* server unreachable: stay signed in */ }
   };

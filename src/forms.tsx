@@ -17,7 +17,7 @@ function Form({ id, fields, button, path, onDone }: { id: string; fields: Field[
     setError("");
     setBusy(true);
     try {
-      const res = await fetch(`${API}/${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+      const res = await fetch(`${API}/${path}`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) setError(data.message ?? "Please check your details and try again.");
       else onDone(data);

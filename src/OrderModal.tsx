@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { DEMO, DEMO_MESSAGE, post, type Product } from "./api";
 
 const fields = [["name", "Full Name", "text"], ["email", "Email", "email"], ["phone", "Phone Number", "tel"], ["address", "Shipping Address", "text"]] as const;
@@ -8,6 +8,8 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
   const [qty, setQty] = useState(1);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
+  // Retrying the same details reuses the key, so the server records the order once.
+  const attempt = useRef({ body: "", key: "" });
   const clamp = (n: number) => Math.min(20, Math.max(1, Math.trunc(n) || 1));
 
   useEffect(() => {
@@ -42,11 +44,15 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
     setError("");
     setStatus("sending");
     try {
-      await post("orders", { productId: product.id, quantity: qty, customerName: name.trim(), email: email.trim(), phone: phone.trim(), address: address.trim() });
+      const order = { productId: product.id, quantity: qty, customerName: name.trim(), email: email.trim(), phone: phone.trim(), address: address.trim() };
+      const body = JSON.stringify(order);
+      if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
+      await post("orders", order, { "Idempotency-Key": attempt.current.key });
       setStatus("done");
-    } catch {
+    } catch (err) {
       setStatus("idle");
-      setError("Could not send your order. Please try again.");
+      const soldOut = err instanceof Error && err.message.endsWith("409");
+      setError(soldOut ? "Sorry, there is not enough stock for this quantity." : "Could not send your order. Please try again.");
     }
   }
 
