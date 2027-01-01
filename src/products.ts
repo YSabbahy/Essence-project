@@ -1,124 +1,50 @@
 import type { Product } from "./api";
 
 export const fallbackProducts: Product[] = [
-  {
-    "id": 1,
-    "name": "Midnight Oud",
-    "category": "Men",
-    "price": 180.0,
-    "oldPrice": 0,
-    "imageUrl": "images/men-01.webp"
-  },
-  {
-    "id": 2,
-    "name": "Golden Amber",
-    "category": "Men",
-    "price": 178.5,
-    "oldPrice": 210.0,
-    "imageUrl": "images/men-02.webp"
-  },
-  {
-    "id": 3,
-    "name": "Velvet Rose",
-    "category": "Men",
-    "price": 195.0,
-    "oldPrice": 0,
-    "imageUrl": "images/men-03.webp"
-  },
-  {
-    "id": 4,
-    "name": "Dark Incense",
-    "category": "Men",
-    "price": 200.0,
-    "oldPrice": 250.0,
-    "imageUrl": "images/men-04.webp"
-  },
-  {
-    "id": 5,
-    "name": "Noir Musk",
-    "category": "Men",
-    "price": 165.0,
-    "oldPrice": 0,
-    "imageUrl": "images/men-05.webp"
-  },
-  {
-    "id": 6,
-    "name": "Saffron Bloom",
-    "category": "Men",
-    "price": 202.5,
-    "oldPrice": 225.0,
-    "imageUrl": "images/men-06.webp"
-  },
-  {
-    "id": 7,
-    "name": "Ember Wood",
-    "category": "Men",
-    "price": 240.0,
-    "oldPrice": 0,
-    "imageUrl": "images/men-07.webp"
-  },
-  {
-    "id": 8,
-    "name": "White Oud",
-    "category": "Men",
-    "price": 206.25,
-    "oldPrice": 275.0,
-    "imageUrl": "images/men-08.webp"
-  },
-  {
-    "id": 9,
-    "name": "Suede Vetiver",
-    "category": "Men",
-    "price": 215.0,
-    "oldPrice": 0,
-    "imageUrl": "images/men-09.webp"
-  },
-  {
-    "id": 10,
-    "name": "Rose \u00c9lixir",
-    "category": "Women",
-    "price": 161.5,
-    "oldPrice": 190.0,
-    "imageUrl": "images/women/women-01.webp"
-  },
-  {
-    "id": 11,
-    "name": "Iris Silk",
-    "category": "Women",
-    "price": 175.0,
-    "oldPrice": 0,
-    "imageUrl": "images/women/women-02.webp"
-  },
-  {
-    "id": 12,
-    "name": "Jasmine Veil",
-    "category": "Women",
-    "price": 164.0,
-    "oldPrice": 205.0,
-    "imageUrl": "images/women/women-03.webp"
-  },
-  {
-    "id": 13,
-    "name": "Blush Peony",
-    "category": "Women",
-    "price": 160.0,
-    "oldPrice": 0,
-    "imageUrl": "images/women/women-04.webp"
-  },
-  {
-    "id": 14,
-    "name": "Amber Blossom",
-    "category": "Women",
-    "price": 207.0,
-    "oldPrice": 230.0,
-    "imageUrl": "images/women/women-05.webp"
-  },
-  {
-    "id": 15,
-    "name": "White Tuberose",
-    "category": "Women",
-    "price": 185.0,
-    "oldPrice": 0,
-    "imageUrl": "images/women/women-06.webp"
-  }
+  {"id": 1, "name": "Armani Stronger With You Intensely", "category": "Men", "price": 125, "oldPrice": 0, "imageUrl": "images/men-01.webp"},
+  {"id": 2, "name": "Red Diamond", "category": "Men", "price": 60, "oldPrice": 0, "imageUrl": "images/men-02.webp"},
+  {"id": 3, "name": "Jean Paul Gaultier Le Beau Le Parfum", "category": "Men", "price": 135, "oldPrice": 0, "imageUrl": "images/men-03.webp"},
+  {"id": 4, "name": "Acqua di Giò Profumo", "category": "Men", "price": 140, "oldPrice": 0, "imageUrl": "images/men-04.webp"},
+  {"id": 5, "name": "Versace Eros", "category": "Men", "price": 105, "oldPrice": 0, "imageUrl": "images/men-05.webp"},
+  {"id": 6, "name": "Bleu de Chanel", "category": "Men", "price": 165, "oldPrice": 0, "imageUrl": "images/men-06.webp"},
+  {"id": 7, "name": "Zara Seoul", "category": "Men", "price": 30, "oldPrice": 0, "imageUrl": "images/men-07.webp"},
+  {"id": 8, "name": "YSL Y Eau de Parfum", "category": "Men", "price": 135, "oldPrice": 0, "imageUrl": "images/men-08.webp"},
+  {"id": 9, "name": "Park Avenue Euphoria", "category": "Men", "price": 25, "oldPrice": 0, "imageUrl": "images/men-09.webp"},
+  {"id": 10, "name": "Vera Wang for Men", "category": "Men", "price": 55, "oldPrice": 0, "imageUrl": "images/women/women-01.webp"},
+  {"id": 11, "name": "Chanel Chance", "category": "Women", "price": 165, "oldPrice": 0, "imageUrl": "images/women/women-02.webp"},
+  {"id": 12, "name": "Miss Dior", "category": "Women", "price": 160, "oldPrice": 0, "imageUrl": "images/women/women-03.webp"},
+  {"id": 13, "name": "Armani Sun di Gioia", "category": "Women", "price": 110, "oldPrice": 0, "imageUrl": "images/women/women-04.webp"},
+  {"id": 14, "name": "Chanel Coco Mademoiselle", "category": "Women", "price": 170, "oldPrice": 0, "imageUrl": "images/women/women-05.webp"},
+  {"id": 15, "name": "L'Eau Laurissi", "category": "Women", "price": 80, "oldPrice": 0, "imageUrl": "images/women/women-06.webp"},
+  {"id": 16, "name": "Dior Sauvage", "category": "Men", "price": 150, "oldPrice": 0, "imageUrl": "images/dior-sauvage.webp"},
+  {"id": 17, "name": "Creed Aventus", "category": "Men", "price": 365, "oldPrice": 0, "imageUrl": "images/creed-aventus.webp"},
+  {"id": 18, "name": "Paco Rabanne 1 Million", "category": "Men", "price": 105, "oldPrice": 0, "imageUrl": "images/paco-rabanne-1-million.webp"},
+  {"id": 19, "name": "Invictus", "category": "Men", "price": 100, "oldPrice": 0, "imageUrl": "images/invictus.webp"},
+  {"id": 20, "name": "Dolce & Gabbana The One for Men", "category": "Men", "price": 100, "oldPrice": 0, "imageUrl": "images/dolce-gabbana-the-one-for-men.webp"},
+  {"id": 21, "name": "Prada Luna Rossa Carbon", "category": "Men", "price": 115, "oldPrice": 0, "imageUrl": "images/prada-luna-rossa-carbon.webp"},
+  {"id": 22, "name": "Tom Ford Oud Wood", "category": "Men", "price": 295, "oldPrice": 0, "imageUrl": "images/tom-ford-oud-wood.webp"},
+  {"id": 23, "name": "Montblanc Explorer", "category": "Men", "price": 90, "oldPrice": 0, "imageUrl": "images/montblanc-explorer.webp"},
+  {"id": 24, "name": "Azzaro The Most Wanted", "category": "Men", "price": 105, "oldPrice": 0, "imageUrl": "images/azzaro-the-most-wanted.webp"},
+  {"id": 25, "name": "Hugo Boss Bottled", "category": "Men", "price": 95, "oldPrice": 0, "imageUrl": "images/hugo-boss-bottled.webp"},
+  {"id": 26, "name": "Givenchy Gentleman", "category": "Men", "price": 110, "oldPrice": 0, "imageUrl": "images/givenchy-gentleman.webp"},
+  {"id": 27, "name": "Hermès Terre d'Hermès", "category": "Men", "price": 130, "oldPrice": 0, "imageUrl": "images/hermes-terre-d-hermes.webp"},
+  {"id": 28, "name": "Valentino Uomo Born in Roma", "category": "Men", "price": 125, "oldPrice": 0, "imageUrl": "images/valentino-uomo-born-in-roma.webp"},
+  {"id": 29, "name": "YSL Libre", "category": "Women", "price": 150, "oldPrice": 0, "imageUrl": "images/ysl-libre.webp"},
+  {"id": 30, "name": "Lancôme La Vie Est Belle", "category": "Women", "price": 140, "oldPrice": 0, "imageUrl": "images/lancome-la-vie-est-belle.webp"},
+  {"id": 31, "name": "Dior J'adore", "category": "Women", "price": 165, "oldPrice": 0, "imageUrl": "images/dior-j-adore.webp"},
+  {"id": 32, "name": "Chanel No. 5", "category": "Women", "price": 170, "oldPrice": 0, "imageUrl": "images/chanel-no-5.webp"},
+  {"id": 33, "name": "Gucci Bloom", "category": "Women", "price": 145, "oldPrice": 0, "imageUrl": "images/gucci-bloom.webp"},
+  {"id": 34, "name": "Carolina Herrera Good Girl", "category": "Women", "price": 135, "oldPrice": 0, "imageUrl": "images/carolina-herrera-good-girl.webp"},
+  {"id": 35, "name": "Viktor & Rolf Flowerbomb", "category": "Women", "price": 170, "oldPrice": 0, "imageUrl": "images/viktor-rolf-flowerbomb.webp"},
+  {"id": 36, "name": "Marc Jacobs Daisy", "category": "Women", "price": 110, "oldPrice": 0, "imageUrl": "images/marc-jacobs-daisy.webp"},
+  {"id": 37, "name": "Versace Bright Crystal", "category": "Women", "price": 100, "oldPrice": 0, "imageUrl": "images/versace-bright-crystal.webp"},
+  {"id": 38, "name": "Dolce & Gabbana Light Blue", "category": "Women", "price": 105, "oldPrice": 0, "imageUrl": "images/dolce-gabbana-light-blue.webp"},
+  {"id": 39, "name": "Prada Paradoxe", "category": "Women", "price": 150, "oldPrice": 0, "imageUrl": "images/prada-paradoxe.webp"},
+  {"id": 40, "name": "Burberry Her", "category": "Women", "price": 135, "oldPrice": 0, "imageUrl": "images/burberry-her.webp"},
+  {"id": 41, "name": "Givenchy L'Interdit", "category": "Women", "price": 130, "oldPrice": 0, "imageUrl": "images/givenchy-l-interdit.webp"},
+  {"id": 42, "name": "Valentino Donna Born in Roma", "category": "Women", "price": 150, "oldPrice": 0, "imageUrl": "images/valentino-donna-born-in-roma.webp"},
+  {"id": 43, "name": "Narciso Rodriguez For Her", "category": "Women", "price": 125, "oldPrice": 0, "imageUrl": "images/narciso-rodriguez-for-her.webp"},
+  {"id": 44, "name": "Jo Malone Peony & Blush Suede", "category": "Women", "price": 165, "oldPrice": 0, "imageUrl": "images/jo-malone-peony-blush-suede.webp"},
+  {"id": 45, "name": "Mugler Angel", "category": "Women", "price": 140, "oldPrice": 0, "imageUrl": "images/mugler-angel.webp"},
+  {"id": 46, "name": "Kilian Good Girl Gone Bad", "category": "Women", "price": 295, "oldPrice": 0, "imageUrl": "images/kilian-good-girl-gone-bad.webp"}
 ];

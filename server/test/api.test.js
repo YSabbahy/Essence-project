@@ -65,7 +65,7 @@ describe("idempotency", () => {
   test("parallel copies of one request make one order", async () => {
     const key = randomUUID();
     const replies = await Promise.all(Array.from({ length: 10 }, () => buy(order({ quantity: 2 }), key)));
-    for (const reply of replies) expect(reply.body).toEqual({ id: replies[0].body.id, total: 357 });
+    for (const reply of replies) expect(reply.body).toEqual({ id: replies[0].body.id, total: 120 });
     expect(await count()).toBe(1);
     expect(await stock()).toBe(8);
   });
@@ -92,7 +92,7 @@ describe("users and admin", () => {
     await buy(order()).expect(200); // guest
 
     const mine = (await ali.get("/api/orders/mine").expect(200)).body;
-    expect(mine).toMatchObject([{ userId: 1, productName: "Golden Amber", total: 178.5 }]);
+    expect(mine).toMatchObject([{ userId: 1, productName: "Red Diamond", total: 60 }]);
     expect((await mona.get("/api/orders/mine")).body).toEqual([]);
     await request(app).get("/api/orders/mine").expect(401);
   });

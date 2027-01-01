@@ -34,7 +34,7 @@ Terminal 2 (web, from the project root):
     npm install
     npm run dev
 
-Tables are created and seeded on first run (15 products, 10 of each in stock).
+Tables are created and seeded on first run (46 products, 10 of each in stock).
 
 ## Tests
 Use a separate, empty database: the tests delete every table.
