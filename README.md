@@ -3,6 +3,8 @@
 A demo perfume store built for practice. It is not a real shop.
 
 ## Online demo
+https://ysabbahy.github.io/Essence-project/
+
 The GitHub Pages version shows the design and browsing only. Sign up, sign in, orders,
 contact and newsletter need the Node.js API, so run the project locally to try them.
 
@@ -36,6 +38,7 @@ Tables are created and seeded on first run (15 products, 10 of each in stock).
 
 ## Tests
 Use a separate, empty database: the tests delete every table.
+Commands that start with `NAME=value` are for bash (on Windows, use Git Bash).
 
     cd server
     TEST_DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/essence_test npm test
@@ -52,20 +55,15 @@ Use a separate, empty database: the tests delete every table.
 | `POST /api/contact`, `/api/newsletter` | anyone | |
 
 Rate limits per IP, per 15 minutes: 300 overall, 20 for login and register, 30 for each form.
-They are kept in memory, which suits a single instance.
+The overall limit is kept in memory (per instance). The login/register and form limits are stored
+in PostgreSQL, so all instances share them.
 
-## Deploy (Render + Neon)
-1. Create a project on neon.tech and copy its connection string. Change `sslmode=require` to `sslmode=verify-full` if present.
-2. Push this repository to GitHub and check that the CI run is green.
-3. On render.com choose New > Blueprint, pick the repository, and set `DATABASE_URL`.
-4. Open the Render URL: it serves both the site and the API.
-5. Make yourself admin: register on the site, then from your computer run, inside `server`,
-   `DATABASE_URL="<neon string>" npm run make-admin -- <username>`
-6. While signed in as admin, open `/api/admin/ip`. It should show your own public IP.
-   If it shows another address, raise `TRUST_PROXY` to 2 (or 3) until it matches.
+## Deploy (Vercel + Neon)
+1. Import the repository on vercel.com.
+2. Set the `DATABASE_URL` environment variable to your Neon connection string.
+3. Deploy. The site and the API are served from the same domain.
+4. Make yourself admin: register on the site, then from your computer run, inside `server`
+   (after `npm install`), `DATABASE_URL="<neon string>" npm run make-admin -- <username>` (bash or Git Bash).
 
-### Optional: keep GitHub Pages as the front end
-- On Render set `CORS_ORIGINS=https://<user>.github.io` (no path) and `COOKIE_CROSS_SITE=true`.
-- On GitHub add the Actions variable `VITE_API_URL=https://<service>.onrender.com/api` and rerun "Deploy demo".
-
-Some browsers block cross-site cookies, so sign-in may not persist there. The Render URL does not have this problem.
+GitHub Pages cannot use the Vercel API as it is: `api/index.js` does not set `CORS_ORIGINS` or
+cross-site cookies.
