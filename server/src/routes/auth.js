@@ -1,7 +1,5 @@
 import { Router } from "express";
-import {
-  COOKIE, SESSION_MS, createSession, deleteSession, hashPassword, requireUser, verifyPassword,
-} from "../auth.js";
+import { COOKIE, SESSION_MS, createSession, deleteSession, findSessionUser, hashPassword, verifyPassword } from "../auth.js";
 import { limiter } from "../security.js";
 import { invalid, isEmail, isText } from "../validate.js";
 
@@ -70,8 +68,10 @@ export async function authRoutes(db, { cookie, authLimit }) {
     res.json({ username: user.username });
   });
 
-  router.get("/me", requireUser(db), (req, res) => {
-    res.json({ username: req.user.username, role: req.user.role });
+  // A visitor who is not signed in is normal, so this is not an error status.
+  router.get("/me", async (req, res) => {
+    const user = await findSessionUser(db, req);
+    res.json({ username: user?.username ?? null, role: user?.role ?? null });
   });
 
   router.post("/logout", async (req, res) => {

@@ -1059,3 +1059,7 @@ body.light-mode .quote-panel {
     transform: none !important;
   }
 }
+
+.page-title, .content-heading { font-family: var(--serif); font-weight: 600; letter-spacing: 0; }
+.page-title .highlight, .content-heading .thin-highlight { font-family: var(--serif); font-weight: 500; }
+body.light-mode .page-title .highlight { background-image: linear-gradient(90deg, #6c5213, #9a7a28); }

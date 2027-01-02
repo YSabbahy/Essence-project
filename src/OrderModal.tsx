@@ -3,14 +3,14 @@ import { DEMO, DEMO_MESSAGE, post, type Product } from "./api";
 
 const fields = [["name", "Full Name", "text"], ["email", "Email", "email"], ["phone", "Phone Number", "tel"], ["address", "Shipping Address", "text"]] as const;
 
-export function OrderModal({ product, onClose }: { product: Product; onClose: () => void }) {
+export function OrderModal({ product, quantity = 1, onClose, onOrdered }: { product: Product; quantity?: number; onClose: () => void; onOrdered: () => void }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", address: "" });
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState(quantity);
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   // Retrying the same details reuses the key, so the server records the order once.
   const attempt = useRef({ body: "", key: "" });
-  const clamp = (n: number) => Math.min(20, Math.max(1, Math.trunc(n) || 1));
+  const clamp = (n: number) => Math.min(20, product.stock ?? 20, Math.max(1, Math.trunc(n) || 1));
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -49,6 +49,7 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
       if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
       await post("orders", order, { "Idempotency-Key": attempt.current.key });
       setStatus("done");
+      onOrdered();
     } catch (err) {
       setStatus("idle");
       const soldOut = err instanceof Error && err.message.endsWith("409");
@@ -76,7 +77,7 @@ export function OrderModal({ product, onClose }: { product: Product; onClose: ()
               <label htmlFor="order-qty">Quantity</label>
               <div className="qty-row">
                 <button type="button" className="qty-btn" onClick={() => setQty(clamp(qty - 1))}>-</button>
-                <input id="order-qty" type="number" min={1} max={20} value={qty} onChange={(e) => setQty(clamp(Number(e.target.value)))} />
+                <input id="order-qty" type="number" min={1} max={Math.min(20, product.stock ?? 20)} value={qty} onChange={(e) => setQty(clamp(Number(e.target.value)))} />
                 <button type="button" className="qty-btn" onClick={() => setQty(clamp(qty + 1))}>+</button>
               </div>
             </div>

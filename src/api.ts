@@ -1,4 +1,4 @@
-export interface Product { id: number; name: string; category: "Men" | "Women"; price: number; oldPrice: number | null; imageUrl: string }
+export interface Product { id: number; name: string; category: "Men" | "Women"; price: number; oldPrice: number | null; imageUrl: string; stock?: number }
 export interface Order { productId: number; quantity: number; customerName: string; email: string; phone: string; address: string }
 
 export const API = import.meta.env.VITE_API_URL || "/api";

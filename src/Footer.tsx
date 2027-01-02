@@ -5,12 +5,7 @@ export const Footer = () => (
         <div className="footer-top">
           <div className="footer-brand">
             <h3>Essence</h3>
-            <p>Luxury fragrances crafted for those who leave a lasting impression.</p>
-            <div className="footer-social">
-              <a aria-label="Social link" className="icon-btn"><i className="fab fa-instagram"></i></a>
-              <a aria-label="Social link" className="icon-btn"><i className="fab fa-facebook-f"></i></a>
-              <a aria-label="Social link" className="icon-btn"><i className="fab fa-x-twitter"></i></a>
-            </div>
+            <p>Luxury fragrances chosen for those who leave a lasting impression.</p>
           </div>
 
           <div className="footer-links">
@@ -29,7 +24,7 @@ export const Footer = () => (
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2026 Essence. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Essence. All rights reserved.</p>
           <p>Demo project for practice. Please do not enter real personal data.</p>
         </div>
       </footer>

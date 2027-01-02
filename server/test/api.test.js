@@ -128,7 +128,7 @@ describe("passwords", () => {
     expect(again.body.message).toMatch(/already taken/);
     await agent.get("/api/auth/me").expect(200);
     await agent.post("/api/auth/logout").expect(200);
-    await agent.get("/api/auth/me").expect(401);
+    expect((await agent.get("/api/auth/me").expect(200)).body.username).toBeNull();
   });
 
   test("locks after 5 wrong passwords, then opens again", async () => {

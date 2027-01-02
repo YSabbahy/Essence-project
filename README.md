@@ -9,7 +9,10 @@ The GitHub Pages version shows the design and browsing only. Sign up, sign in, o
 contact and newsletter need the Node.js API, so run the project locally to try them.
 
 ## Features
-- Product catalogue with discounts, wishlist and "My Signature"
+- Product catalogue with search (name, brand, note), price and scent-family filters and sorting
+- A page per product with notes, stock and related fragrances
+- Wishlist, "My Signature" and offers
+- Product photos where available; other products show a generic drawing labelled "Illustration"
 - Order, contact and newsletter forms saved to the database
 - Sign up, sign in and sign out (scrypt password hashes, account lockout, HttpOnly session cookie)
 - Dark and light themes, responsive layout
